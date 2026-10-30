@@ -1,0 +1,31 @@
+name: Nightly database backup
+
+on:
+  schedule:
+    - cron: '30 20 * * *'   # 02:00 IST
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install matching Postgres client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Dump public schema data
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
+            --schema=public --no-owner --exclude-table-data=public.settings \
+            -Fc -f backup.dump
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dyfi-backup-${{ github.run_id }}
+          path: backup.dump
+          retention-days: 30

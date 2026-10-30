@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DYFI Travel Club
 
-## Getting Started
+Private trip-booking web app and installable PWA for the Nayattupara Mekhala Committee. developed by FasLax Digital Solutions.
+Members book seats from a short form; the Secretary manages trips,
+payments and cancellations from a hidden English dashboard at `/admin`.
 
-First, run the development server:
+Stack: Next.js 15 (App Router), Tailwind 3, Supabase (Postgres, Auth, Storage), Vercel.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local setup
+1. `npm install`
+2. Create a Supabase project. In Auth settings, turn OFF "Allow new users to sign up".
+3. In the SQL Editor run, in order:
+   `supabase/migrations/0001_init.sql`, `0002_booking.sql`, `0003_admin_tools.sql`
+   (optional: `supabase/seed/sample_trip.sql`).
+4. Copy `.env.example` to `.env.local` and fill it in.
+5. `npm run dev`, open `http://localhost:3000/admin` and create the admin account
+   (needs the `SETUP_CODE` from your env file). This can only be done once.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
+- `npm run dev` / `build` / `start`
+- `npm test` - rule unit tests and database integration tests (uses `.env.test`)
+- `npm run test:e2e` - Playwright browser tests
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
+| Name | Where | Purpose |
+|---|---|---|
+| NEXT_PUBLIC_SUPABASE_URL | public | Supabase project URL |
+| NEXT_PUBLIC_SUPABASE_ANON_KEY | public | Anon key |
+| SUPABASE_SERVICE_ROLE_KEY | server only | First-time admin creation |
+| SETUP_CODE | server only | Protects the one-time Create Admin screen |
+| NEXT_PUBLIC_SITE_URL | public | Site address |
+| NEXT_PUBLIC_TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY | optional | Bot check on booking form |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
+See `docs/runbook.md`. Short version: import the repo into Vercel, add the
+variables above, set the Supabase Auth Site URL and redirect
+(`https://YOUR-DOMAIN/auth/callback`) and deploy.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Docs
+- `docs/secretary-guide.md` - how the Secretary uses the dashboard
+- `docs/runbook.md` - deploy, backup, restore, recovery, handover
