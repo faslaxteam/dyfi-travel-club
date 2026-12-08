@@ -1,25 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export default function LaunchSplash() {
   const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
-
-  useEffect(() => {
-    const fadeTimer = setTimeout(() => {
-      setFading(true);
-    }, 19500);
-
-    const hideTimer = setTimeout(() => {
-      setVisible(false);
-    }, 20000);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(hideTimer);
-    };
-  }, []);
 
   const handleLaunchNow = () => {
     setFading(true);
@@ -53,7 +38,6 @@ export default function LaunchSplash() {
           </h2>
         </div>
 
-        {/* Centered White & Red Inauguration Card */}
         <div className="w-full max-w-xl overflow-hidden rounded-2xl border-2 border-red-600 bg-white shadow-lg">
           <div className="bg-red-600 px-4 py-2 text-white">
             <p className="text-sm font-bold tracking-wide sm:text-base">
@@ -70,7 +54,6 @@ export default function LaunchSplash() {
           </div>
         </div>
 
-        {/* Rotating Red Sand Timer */}
         <div className="flex flex-col items-center gap-2 pt-1">
           <div className="flex h-14 w-14 items-center justify-center rounded-full border border-red-200 bg-red-50 shadow-sm">
             <svg
@@ -105,7 +88,6 @@ export default function LaunchSplash() {
         </button>
       </div>
 
-      {/* Subtle Agency Credit at the Bottom */}
       <div className="absolute inset-x-0 bottom-4 text-center">
         <p className="text-xs text-slate-400">
           Designed and developed by{' '}
