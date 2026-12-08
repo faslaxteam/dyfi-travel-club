@@ -29,31 +29,31 @@ export default async function ContactPage() {
   const { contactDetails } = await getPublicConfig();
 
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 py-8">
+    <main className="mx-auto w-full max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-ocean">
           DYFI Nayattupara Mekhala Committee
         </p>
-        <h1 className="mt-1 text-2xl font-bold text-deep sm:text-3xl">Contact Us</h1>
-        <p className="mt-1 text-slate-600">
+        <h1 className="mt-1 text-2xl font-bold text-deep sm:text-4xl">Contact Us</h1>
+        <p className="mt-2 max-w-2xl text-slate-600">
           Get in touch with the DYFI Travel Club coordinators for trip details, group inquiries, or
           offline bookings.
         </p>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid gap-6 md:grid-cols-3">
         {COMMITTEE_CONTACTS.map((person) => {
           const wa = `https://wa.me/${person.digits}?text=${encodeURIComponent(
             'Hello, I would like to know more about the DYFI Travel Club trips.'
           )}`;
           return (
-            <section key={person.digits} className="card space-y-3">
+            <section key={person.digits} className="card flex flex-col justify-between space-y-4">
               <div>
                 <h2 className="text-lg font-bold text-deep">{person.name}</h2>
                 <p className="text-sm font-medium text-ocean">{person.role}</p>
-                <p className="mt-0.5 text-sm text-slate-600">{person.phone}</p>
+                <p className="mt-1 text-base font-semibold text-slate-700">{person.phone}</p>
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="space-y-2.5 pt-2">
                 <a href={`tel:+${person.digits}`} className="btn-secondary w-full text-center">
                   Call Now
                 </a>

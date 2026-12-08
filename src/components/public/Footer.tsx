@@ -12,25 +12,29 @@ export default function Footer({ contactDetails }: Props) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-10 bg-deep text-white/80">
-      <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3">
+    <footer className="mt-14 bg-deep text-white/80">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:grid-cols-3 sm:px-6 lg:px-8">
         <div>
-          <Link href="/" className="inline-block rounded-xl bg-white p-2 shadow-sm">
+          <Link href="/" className="inline-block rounded-2xl bg-white p-3.5 shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo/logo.png" alt="DYFI Travel Club" className="h-11 w-auto" />
+            <img
+              src="/logo/logo.png"
+              alt="DYFI Travel Club"
+              className="h-auto w-[240px] max-w-full object-contain sm:w-[300px]"
+            />
           </Link>
-          <p className="mt-3 text-lg font-semibold text-white">DYFI Travel Club</p>
-          <p className="mt-1 text-xs font-medium text-gold">
+          <p className="mt-4 text-xl font-bold text-white">DYFI Travel Club</p>
+          <p className="mt-1 text-sm font-medium text-gold">
             Presented by DYFI Nayattupara Mekhala Committee
           </p>
-          <p className="mt-2 text-sm">
+          <p className="mt-2 text-sm leading-relaxed">
             Explore together, discover beyond. Curated leisure journeys and community adventures.
           </p>
         </div>
 
         <div>
-          <h3 className="mb-2 font-semibold text-white">Quick Links</h3>
-          <ul className="space-y-1.5 text-sm">
+          <h3 className="mb-3 text-base font-semibold text-white">Quick Links</h3>
+          <ul className="space-y-2 text-sm">
             <li>
               <Link href="/" className="hover:text-white">
                 Home
@@ -50,8 +54,8 @@ export default function Footer({ contactDetails }: Props) {
         </div>
 
         <div>
-          <h3 className="mb-2 font-semibold text-white">Contact Coordinators</h3>
-          <ul className="space-y-2 text-sm">
+          <h3 className="mb-3 text-base font-semibold text-white">Contact Coordinators</h3>
+          <ul className="space-y-2.5 text-sm">
             {FOOTER_CONTACTS.map((c) => (
               <li key={c.digits}>
                 <span className="block font-medium text-white">{c.name}</span>
@@ -77,8 +81,7 @@ export default function Footer({ contactDetails }: Props) {
       </div>
 
       <div className="border-t border-white/10">
-        {/* pb-24 keeps the credit clear of the fixed Book Now bar and the WhatsApp button */}
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-1 px-4 pb-24 pt-4 text-sm sm:flex-row">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-24 pt-5 text-sm sm:flex-row sm:px-6 lg:px-8">
           <p>© {year} DYFI Nayattupara Mekhala Committee</p>
           <p>
             Developed by{' '}

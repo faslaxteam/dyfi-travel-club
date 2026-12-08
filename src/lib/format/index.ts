@@ -1,5 +1,8 @@
 export function photoUrl(path?: string | null): string | null {
   if (!path) return null;
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/trip-photos/${path}`;
 }
 
