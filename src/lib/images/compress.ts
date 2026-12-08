@@ -7,7 +7,6 @@ function toBlob(canvas: HTMLCanvasElement, type: string, q: number): Promise<Blo
   return new Promise((resolve) => canvas.toBlob(resolve, type, q));
 }
 
-// Resize to ~1600px and compress to WebP (JPEG fallback), aiming for under ~300 KB
 export async function compressImage(file: File): Promise<Compressed> {
   if (!file.type.startsWith('image/')) throw new Error('Only image files are allowed.');
 
@@ -33,4 +32,31 @@ export async function compressImage(file: File): Promise<Compressed> {
   }
   if (!blob) throw new Error('Could not process this image.');
   return { blob, ext: type === 'image/webp' ? 'webp' : 'jpg' };
+}
+
+export async function uploadCompressedToCloudinary(file: File): Promise<string> {
+  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+
+  if (!cloudName || !uploadPreset) {
+    throw new Error('Cloudinary configuration missing in environment variables.');
+  }
+
+  const { blob, ext } = await compressImage(file);
+  const formData = new FormData();
+  formData.append('file', blob, `trip_${Date.now()}.${ext}`);
+  formData.append('upload_preset', uploadPreset);
+  formData.append('folder', 'trips');
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to upload image to Cloudinary.');
+  }
+
+  const data = await res.json();
+  return data.secure_url as string;
 }

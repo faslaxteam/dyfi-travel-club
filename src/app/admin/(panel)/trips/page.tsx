@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatDateRange, formatINR } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import DeleteTripButton from './DeleteTripButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,12 +39,23 @@ export default async function TripsPage() {
               {t.status}
             </span>
           </div>
-          <div className="flex gap-2">
-            <Link href={`/admin/trips/${t.id}`} className="btn-secondary !min-h-[40px] !px-4">Bookings</Link>
-            <Link href={`/admin/trips/${t.id}/edit`}
-              className="inline-flex min-h-[40px] items-center rounded-xl border border-ocean px-4 font-semibold text-ocean">
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/admin/trips/${t.id}`} className="btn-secondary !min-h-[40px] !px-4">
+              Bookings
+            </Link>
+            <Link
+              href={`/admin/trips/${t.id}/report`}
+              className="inline-flex min-h-[40px] items-center rounded-xl bg-mist px-4 text-sm font-semibold text-deep hover:bg-slate-200"
+            >
+              Passenger PDF
+            </Link>
+            <Link
+              href={`/admin/trips/${t.id}/edit`}
+              className="inline-flex min-h-[40px] items-center rounded-xl border border-ocean px-4 text-sm font-semibold text-ocean"
+            >
               Edit
             </Link>
+            <DeleteTripButton tripId={t.id} tripTitle={t.title} />
           </div>
         </div>
       ))}
