@@ -32,7 +32,7 @@ export default function LaunchSplash() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 text-center transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 pb-12 text-center transition-opacity duration-500 ${
         fading ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
@@ -103,6 +103,20 @@ export default function LaunchSplash() {
           <span>Launch Website</span>
           <span aria-hidden="true">→</span>
         </button>
+      </div>
+
+      {/* Subtle Agency Credit at the Bottom */}
+      <div className="absolute inset-x-0 bottom-4 text-center">
+        <p className="text-xs text-slate-400">
+          Designed and developed by{' '}
+          <a
+            href="https://www.faslax.in"
+            target="_blank"
+            className="font-semibold text-slate-600 no-underline hover:text-red-600"
+          >
+            FasLax
+          </a>
+        </p>
       </div>
     </div>
   );
