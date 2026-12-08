@@ -9,11 +9,11 @@ export default function LaunchSplash() {
   useEffect(() => {
     const fadeTimer = setTimeout(() => {
       setFading(true);
-    }, 29500);
+    }, 19500);
 
     const hideTimer = setTimeout(() => {
       setVisible(false);
-    }, 30000);
+    }, 20000);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -112,6 +112,7 @@ export default function LaunchSplash() {
           <a
             href="https://www.faslax.in"
             target="_blank"
+            rel="noopener noreferrer"
             className="font-semibold text-slate-600 no-underline hover:text-red-600"
           >
             FasLax
