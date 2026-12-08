@@ -3,7 +3,6 @@ import { getPublishedTrips, getReviews } from '@/lib/trips';
 import TripCard from '@/components/public/TripCard';
 import ReviewList from '@/components/public/ReviewList';
 import { MyBookingLink } from '@/components/public/BookingMemory';
-import LaunchSplash from '@/components/public/LaunchSplash';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,8 +21,6 @@ export default async function HomePage() {
   });
 
   return (
-    <>
-      <LaunchSplash />
 
       <main className="mx-auto w-full max-w-7xl space-y-12 px-4 py-6 sm:px-6 lg:px-8">
         {/* Live Date Bar */}
@@ -247,6 +244,5 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-    </>
   );
 }
